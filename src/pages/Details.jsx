@@ -77,33 +77,33 @@ const Details = () => {
     { key: 'details', label: t('common.details', { defaultValue: 'Details' }) },
   ];
   const tab = tabs.some((x) => x.key === activeTab) ? activeTab : tabs[0].key;
-  const badge = 'px-2 py-0.5 rounded-md bg-white/10 border border-white/10 text-[11px] font-bold text-white/85';
+  const badge = 'px-2 py-0.5 rounded-md bg-white dark:bg-white/10 border border-theme-coffee/10 dark:border-white/10 text-[11px] font-bold text-theme-coffee/85 dark:text-white/85';
   const meta = [item.year, isMovie ? formatRuntime(item.duration) : `${episodes.length} ${t('common.episodes')}`, item.genres?.[0]].filter(Boolean).join('  •  ');
 
   const Action = ({ icon: Icon, label, onClick, on }) => (
-    <button onClick={onClick} className="flex flex-col items-center gap-1.5 text-xs font-semibold text-white/80 cursor-pointer min-w-16">
+    <button onClick={onClick} className="flex flex-col items-center gap-1.5 text-xs font-semibold text-theme-coffee/80 dark:text-white/80 cursor-pointer min-w-16">
       <Icon size={22} className={on ? 'text-theme-accent' : ''} />
       {label}
     </button>
   );
 
   return (
-    <div className="min-h-[calc(100svh-4rem)] bg-theme-darkBg text-theme-darkText">
+    <div className="min-h-[calc(100svh-4rem)] bg-theme-cream dark:bg-theme-darkBg text-theme-coffee dark:text-theme-darkText">
       <div className="max-w-3xl mx-auto relative pb-12">
         {/* Backdrop */}
         <div className="relative h-[52svh] max-h-[540px]">
           <img src={optimizeImageUrl(item.thumbnail, 'hero')} alt="" className="w-full h-full object-cover object-top" />
-          <div className="absolute inset-0 bg-gradient-to-t from-theme-darkBg via-theme-darkBg/30 to-black/30" />
+          <div className="absolute inset-0 bg-gradient-to-t from-theme-cream via-theme-cream/20 to-black/30 dark:from-theme-darkBg dark:via-theme-darkBg/30" />
           <button
             onClick={() => navigate(-1)}
             aria-label="Back"
-            className="absolute top-4 left-4 w-10 h-10 rounded-full bg-black/40 backdrop-blur-md border border-white/20 flex items-center justify-center cursor-pointer"
+            className="absolute top-4 left-4 w-10 h-10 rounded-full bg-black/40 backdrop-blur-md border border-white/20 text-white flex items-center justify-center cursor-pointer"
           >
             <ArrowLeft size={20} />
           </button>
           <button
             onClick={handleShare}
-            className="absolute top-4 right-4 flex items-center gap-2 px-4 h-10 rounded-full bg-black/40 backdrop-blur-md border border-white/20 text-sm font-semibold cursor-pointer"
+            className="absolute top-4 right-4 flex items-center gap-2 px-4 h-10 rounded-full bg-black/40 backdrop-blur-md border border-white/20 text-white text-sm font-semibold cursor-pointer"
           >
             {copied ? <Check size={16} /> : <Share2 size={16} />}
             {copied ? 'Copied' : t('common.share', { defaultValue: 'Share' })}
@@ -111,7 +111,7 @@ const Details = () => {
           <button
             onClick={() => navigate(watchPath)}
             aria-label={t('common.watchNow')}
-            className="absolute left-1/2 -translate-x-1/2 bottom-4 w-16 h-16 rounded-full bg-theme-accent/85 backdrop-blur-md active:scale-95 flex items-center justify-center shadow-xl shadow-black/40 cursor-pointer"
+            className="absolute left-1/2 -translate-x-1/2 bottom-4 w-16 h-16 rounded-full bg-theme-accent active:scale-95 flex items-center justify-center shadow-xl shadow-black/40 cursor-pointer"
           >
             <Play size={26} className="fill-theme-onaccent text-theme-onaccent ml-1" />
           </button>
@@ -119,28 +119,28 @@ const Details = () => {
 
         <div className="px-5">
           <h1 className="text-3xl font-black tracking-tight">{title}</h1>
-          <p className="mt-1.5 text-sm font-semibold text-white/55">{meta}</p>
+          <p className="mt-1.5 text-sm font-semibold text-theme-coffee/55 dark:text-white/55">{meta}</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {item.languages?.slice(0, 2).map((l) => <span key={l} className={badge}>{l}</span>)}
             <span className={badge}>HD</span>
             <span className={badge}>★ {item.rating}</span>
           </div>
 
-          <p className="mt-4 text-sm leading-relaxed text-white/65 line-clamp-4">{description}</p>
+          <p className="mt-4 text-sm leading-relaxed text-theme-coffee/65 dark:text-white/65 line-clamp-4">{description}</p>
 
           <div className="mt-5 flex items-center justify-around">
-            <Action icon={isFav ? Check : Plus} label={t('home.myList', { defaultValue: 'My List' })} onClick={() => toggleFavorite(item)} on={isFav} />
+            <Action icon={isFav ? Check : Plus} label={t('common.watchlist', { defaultValue: 'Watchlist' })} onClick={() => toggleFavorite(item)} on={isFav} />
             <Action icon={Star} label={`${item.rating}/10`} onClick={() => {}} />
             <Action icon={Share2} label={t('common.share', { defaultValue: 'Share' })} onClick={handleShare} />
           </div>
 
           {/* Tabs */}
-          <div className="mt-6 flex gap-6 border-b border-white/10">
+          <div className="mt-6 flex gap-6 border-b border-theme-coffee/10 dark:border-white/10">
             {tabs.map((x) => (
               <button
                 key={x.key}
                 onClick={() => setActiveTab(x.key)}
-                className={`pb-2.5 text-sm font-bold -mb-px border-b-2 cursor-pointer transition-colors ${tab === x.key ? 'border-theme-accent text-white' : 'border-transparent text-white/45'}`}
+                className={`pb-2.5 text-sm font-bold -mb-px border-b-2 cursor-pointer transition-colors ${tab === x.key ? 'border-theme-accent text-theme-coffee dark:text-white' : 'border-transparent text-theme-coffee/45 dark:text-white/45'}`}
               >
                 {x.label}
               </button>
@@ -161,7 +161,7 @@ const Details = () => {
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-bold truncate">{ep.number || i + 1}. {ep.title}</p>
-                    {ep.duration ? <p className="text-xs text-white/50 mt-0.5">{Math.round(ep.duration / 60)}m</p> : null}
+                    {ep.duration ? <p className="text-xs text-theme-coffee/50 dark:text-white/50 mt-0.5">{Math.round(ep.duration / 60)}m</p> : null}
                   </div>
                 </Link>
               ))}
@@ -176,12 +176,12 @@ const Details = () => {
 
           {tab === 'details' && (
             <dl className="mt-4 grid grid-cols-[6rem_1fr] gap-y-3 text-sm">
-              <dt className="text-white/45">About</dt><dd className="text-white/80">{description}</dd>
-              <dt className="text-white/45">Type</dt><dd>{isMovie ? 'Movie' : 'Show'}</dd>
-              <dt className="text-white/45">Year</dt><dd>{item.year}</dd>
-              <dt className="text-white/45">Genres</dt><dd>{(item.genres || []).join(', ')}</dd>
-              <dt className="text-white/45">Languages</dt><dd>{(item.languages || []).join(', ')}</dd>
-              <dt className="text-white/45">Rating</dt><dd>{item.rating}/10</dd>
+              <dt className="text-theme-coffee/45 dark:text-white/45">About</dt><dd className="text-theme-coffee/80 dark:text-white/80">{description}</dd>
+              <dt className="text-theme-coffee/45 dark:text-white/45">Type</dt><dd>{isMovie ? 'Movie' : 'Show'}</dd>
+              <dt className="text-theme-coffee/45 dark:text-white/45">Year</dt><dd>{item.year}</dd>
+              <dt className="text-theme-coffee/45 dark:text-white/45">Genres</dt><dd>{(item.genres || []).join(', ')}</dd>
+              <dt className="text-theme-coffee/45 dark:text-white/45">Languages</dt><dd>{(item.languages || []).join(', ')}</dd>
+              <dt className="text-theme-coffee/45 dark:text-white/45">Rating</dt><dd>{item.rating}/10</dd>
             </dl>
           )}
         </div>

@@ -8,7 +8,7 @@ export const ThemeProvider = ({ children }) => {
     const savedTheme = localStorage.getItem('theme');
     if (savedTheme) return savedTheme;
     
-    return 'dark'; // dark plum is the default look
+    return 'light'; // light lavender is the default look
   });
 
   useEffect(() => {

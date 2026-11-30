@@ -17,6 +17,7 @@ import {
   Tv,
   Film,
   Bookmark,
+  TrendingUp,
   X,
   Coffee,
   Copy,
@@ -111,6 +112,7 @@ const Navbar = () => {
 
   const menuItems = [
     { name: t('common.home'), path: '/', icon: Home },
+    { name: t('common.trending', { defaultValue: 'Trending' }), path: '/trending', icon: TrendingUp },
     { name: t('common.shows'), path: '/shows', icon: Tv },
     { name: t('common.movies'), path: '/movies', icon: Film },
   ];
@@ -202,15 +204,16 @@ const Navbar = () => {
     'absolute top-full mt-2.5 w-60 rounded-2xl bg-white dark:bg-theme-darkCard border border-theme-coffee/10 dark:border-theme-darkBorder shadow-2xl overflow-hidden py-1.5 z-50';
 
   const avatar = (
-    <div className="w-9 h-9 rounded-full bg-gradient-to-br from-theme-accent to-theme-accent-light text-theme-onaccent font-extrabold flex items-center justify-center shadow ring-2 ring-white/60 dark:ring-white/10">
+    <div className="w-9 h-9 rounded-full bg-theme-accent text-theme-onaccent font-extrabold flex items-center justify-center shadow ring-2 ring-white/60 dark:ring-white/10">
       {currentUser?.displayName ? currentUser.displayName.charAt(0).toUpperCase() : <User size={16} />}
     </div>
   );
 
   const bottomTabs = [
     { name: t('common.home'), path: '/', icon: Home },
-    { name: t('common.browse', { defaultValue: 'Browse' }), path: '/search', icon: Search },
-    { name: t('home.myList', { defaultValue: 'My List' }), path: '/favorites', icon: Bookmark },
+    { name: t('common.trending', { defaultValue: 'Trending' }), path: '/trending', icon: TrendingUp },
+    { name: 'Search', path: '/search', icon: Search },
+    { name: t('common.watchlist', { defaultValue: 'Watchlist' }), path: '/favorites', icon: Bookmark },
     { name: currentUser ? t('common.profile') : t('common.login'), path: currentUser ? '/profile' : '/login', icon: User },
   ];
 
@@ -355,8 +358,8 @@ const Navbar = () => {
       </nav>
 
       {/* Mobile bottom tab bar */}
-      <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
-        <div className="grid grid-cols-4 h-16 max-w-xl mx-auto rounded-3xl bg-white/90 dark:bg-theme-darkCard/90 backdrop-blur-xl border border-theme-coffee/10 dark:border-white/10 shadow-xl shadow-black/20">
+      <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white dark:bg-theme-darkCard border-t border-theme-coffee/10 dark:border-white/10 pb-[env(safe-area-inset-bottom)]">
+        <div className="grid grid-cols-5 h-16 max-w-xl mx-auto">
           {bottomTabs.map((tab) => (
             <NavLink
               key={tab.path}
@@ -364,19 +367,13 @@ const Navbar = () => {
               end={tab.path === '/'}
               aria-label={tab.name}
               className={({ isActive }) =>
-                `flex flex-col items-center justify-center gap-0.5 transition-colors ${
-                  isActive ? 'text-theme-coffee dark:text-white' : 'text-theme-coffee/50 dark:text-white/50'
+                `flex flex-col items-center justify-center gap-1 transition-colors ${
+                  isActive ? 'text-theme-accent-text' : 'text-theme-coffee/50 dark:text-white/50'
                 }`
               }
             >
-              {({ isActive }) => (
-                <>
-                  <span className={`w-10 h-8 rounded-full flex items-center justify-center transition-colors ${isActive ? 'bg-theme-accent/30' : ''}`}>
-                    <tab.icon size={20} />
-                  </span>
-                  <span className="text-[10px] font-bold truncate max-w-full px-1">{tab.name}</span>
-                </>
-              )}
+              <tab.icon size={21} />
+              <span className="text-[10px] font-semibold truncate max-w-full px-1">{tab.name}</span>
             </NavLink>
           ))}
         </div>

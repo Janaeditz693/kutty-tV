@@ -17,6 +17,7 @@ const Search = lazy(() => import('./pages/Search'));
 const Favorites = lazy(() => import('./pages/Favorites'));
 const Profile = lazy(() => import('./pages/Profile'));
 const Auth = lazy(() => import('./pages/Auth'));
+const Trending = lazy(() => import('./pages/Trending'));
 const Welcome = lazy(() => import('./pages/Welcome'));
 const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
 
@@ -72,6 +73,7 @@ function App() {
               {/* Public Views */}
               <Route path="/" element={<FirstVisitGate><AnimatedPage><Home /></AnimatedPage></FirstVisitGate>} />
               <Route path="/welcome" element={<Welcome />} />
+              <Route path="/trending" element={<AnimatedPage><Trending /></AnimatedPage>} />
               <Route path="/shows" element={<AnimatedPage><Shows /></AnimatedPage>} />
               <Route path="/movies" element={<AnimatedPage><Movies /></AnimatedPage>} />
               <Route path="/search" element={<AnimatedPage><Search /></AnimatedPage>} />
