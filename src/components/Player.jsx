@@ -19,6 +19,7 @@ import {
   Shrink,
   Volume1,
   RotateCcw,
+  RotateCw,
   Share2
 } from 'lucide-react';
 
@@ -80,6 +81,12 @@ const Player = ({
         setShowQualityMenu(false);
       }, 2500);
     }
+  };
+
+  const skip = (secs) => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.currentTime = Math.max(0, Math.min(video.duration || Infinity, video.currentTime + secs));
   };
 
   const handleContainerClick = (e) => {
@@ -434,6 +441,37 @@ const Player = ({
           </button>
 
 
+
+          {/* Centre controls: back 10s, play/pause, forward 10s */}
+          <div
+            className={`absolute inset-0 z-20 flex items-center justify-center gap-8 sm:gap-14 pointer-events-none transition-opacity duration-300 ${
+              showControls && countdown === null ? 'opacity-100' : 'opacity-0'
+            }`}
+          >
+            <button
+              onClick={(e) => { e.stopPropagation(); skip(-10); }}
+              aria-label="Back 10 seconds"
+              className={`relative p-2 text-white/90 hover:text-white cursor-pointer ${showControls ? 'pointer-events-auto' : ''}`}
+            >
+              <RotateCcw size={34} />
+              <span className="absolute inset-0 flex items-center justify-center text-[10px] font-bold pt-0.5">10</span>
+            </button>
+            <button
+              onClick={(e) => { e.stopPropagation(); handlePlayPause(); }}
+              aria-label={isPlaying ? 'Pause' : 'Play'}
+              className={`w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white text-black flex items-center justify-center shadow-xl active:scale-95 transition-transform cursor-pointer ${showControls ? 'pointer-events-auto' : ''}`}
+            >
+              {isPlaying ? <Pause size={28} className="fill-black" /> : <Play size={28} className="fill-black ml-1" />}
+            </button>
+            <button
+              onClick={(e) => { e.stopPropagation(); skip(10); }}
+              aria-label="Forward 10 seconds"
+              className={`relative p-2 text-white/90 hover:text-white cursor-pointer ${showControls ? 'pointer-events-auto' : ''}`}
+            >
+              <RotateCw size={34} />
+              <span className="absolute inset-0 flex items-center justify-center text-[10px] font-bold pt-0.5">10</span>
+            </button>
+          </div>
 
           {/* Auto-play next episode countdown banner overlay */}
           {countdown !== null && (

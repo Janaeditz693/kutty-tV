@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Hero from '../components/Hero';
 import Carousel from '../components/Carousel';
@@ -13,9 +12,7 @@ const Home = () => {
   const { t } = useTranslation();
   const { continueWatching } = useApp();
   const { currentUser } = useAuth();
-  const navigate = useNavigate();
-  const [activeChip, setActiveChip] = useState('foryou');
-  
+    
   const [loading, setLoading] = useState(true);
   const [catalogItems, setCatalogItems] = useState([]);
 
@@ -44,44 +41,27 @@ const Home = () => {
   const highRated = catalogItems.filter(item => item.trending || parseFloat(item.rating) >= 8.0);
   const trendingItems = highRated.length > 0 ? highRated : catalogItems.slice(0, 8);
 
-  const tabs = [
-    { key: 'foryou', label: t('home.forYou', { defaultValue: 'For You' }) },
-    { key: 'series', label: t('common.shows', { defaultValue: 'TV Shows' }) },
-    { key: 'movies', label: t('common.movies', { defaultValue: 'Movies' }) },
-    { key: 'list', label: t('home.myList', { defaultValue: 'My List' }) },
-  ];
-  const tabItems = {
-    foryou: featuredItems.length > 0 ? featuredItems : catalogItems.slice(0, 5),
-    series: cartoonShows,
-    movies: fullMovies,
-  };
-  const heroItems = (tabItems[activeChip] || tabItems.foryou).slice(0, 6);
+  const heroItems = (featuredItems.length > 0 ? featuredItems : catalogItems).slice(0, 5);
+  const name = currentUser?.displayName?.split(' ')[0] || currentUser?.email?.split('@')[0];
 
   return (
     <div className="flex flex-col w-full pb-12">
 
-      {/* Tabs */}
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
-        <div className="flex gap-2.5 overflow-x-auto no-scrollbar py-1">
-          {tabs.map((tab) => (
-            <button
-              key={tab.key}
-              onClick={() => (tab.key === 'list' ? navigate('/favorites') : setActiveChip(tab.key))}
-              className={`shrink-0 px-5 py-2 rounded-2xl text-sm font-bold border transition-colors cursor-pointer ${
-                activeChip === tab.key
-                  ? 'bg-theme-accent/25 border-theme-accent/60 text-theme-coffee dark:text-white'
-                  : 'border-theme-coffee/10 dark:border-white/10 text-theme-coffee/60 dark:text-white/60 hover:text-theme-coffee dark:hover:text-white'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
+      {/* Greeting */}
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-3">
+        <h1 className="text-2xl font-extrabold text-theme-coffee dark:text-theme-darkText">
+          {name ? `Hi, ${name}` : t('home.hiThere', { defaultValue: 'Hi there' })}
+        </h1>
+        <p className="text-sm font-medium text-theme-coffee/60 dark:text-white/60">
+          {t('home.letsWatch', { defaultValue: "Let's watch something amazing" })}
+        </p>
       </div>
 
-      {/* Featured card */}
+      <h2 className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2 text-lg font-extrabold text-theme-coffee dark:text-theme-darkText">
+        {t('home.recommended', { defaultValue: 'Recommended for you' })}
+      </h2>
       {loading ? (
-        <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8"><div className="h-[440px] rounded-[1.75rem] bg-theme-beige dark:bg-theme-darkCard animate-pulse" /></div>
+        <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8"><div className="aspect-[16/11] sm:aspect-[16/7] rounded-2xl bg-theme-beige dark:bg-theme-darkCard animate-pulse" /></div>
       ) : (
         <Hero items={heroItems} />
       )}
@@ -100,7 +80,7 @@ const Home = () => {
 
         {/* 5. Trending Now Shelf */}
         {trendingItems.length > 0 && (
-          <Carousel id="row-trending" title={t('home.trending', { defaultValue: 'Trending Now' })} loading={loading}>
+          <Carousel id="row-trending" title={t('home.trending', { defaultValue: 'Trending Now' })} seeAllTo="/trending" loading={loading}>
             {trendingItems.map((item) => (
               <CartoonCard key={item.id} item={item} />
             ))}

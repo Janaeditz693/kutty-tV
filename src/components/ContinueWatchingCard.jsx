@@ -37,7 +37,7 @@ const ContinueWatchingCard = ({ record }) => {
           <X size={14} />
         </button>
         <div className="absolute bottom-2.5 inset-x-3 h-1.5 rounded-full bg-white/25 overflow-hidden">
-          <div className="h-full rounded-full bg-gradient-to-r from-theme-accent to-pink-400" style={{ width: `${Math.max(5, Math.min(100, percentage))}%` }} />
+          <div className="h-full rounded-full bg-theme-accent" style={{ width: `${Math.max(5, Math.min(100, percentage))}%` }} />
         </div>
       </div>
       <p className="mt-2 text-sm font-bold text-theme-coffee dark:text-theme-darkText truncate">{record.showTitle}</p>
