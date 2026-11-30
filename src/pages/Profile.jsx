@@ -1,33 +1,27 @@
 import React, { useState, useEffect } from 'react';
-import { useSearchParams, useNavigate } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { 
   User, 
-  History, 
   Settings, 
   Tv, 
   Globe, 
   Sun, 
   Moon, 
-  Trash2, 
   Check, 
   Edit2, 
-  ArrowRight,
   ShieldCheck
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
-import { useApp } from '../context/AppContext';
 
 const Profile = () => {
   const { t, i18n } = useTranslation();
   const { currentUser, updateProfile } = useAuth();
   const { theme, toggleTheme } = useTheme();
-  const { watchHistory, clearHistory } = useApp();
-  const navigate = useNavigate();
 
   const [searchParams, setSearchParams] = useSearchParams();
-  const activeTab = searchParams.get('tab') || 'profile';
+  const activeTab = searchParams.get('tab') === 'settings' ? 'settings' : 'profile';
 
   const [displayName, setDisplayName] = useState(currentUser?.displayName || '');
   const [editMode, setEditMode] = useState(false);
@@ -73,7 +67,6 @@ const Profile = () => {
 
   const tabs = [
     { id: 'profile', label: t('common.profile'), icon: User },
-    { id: 'history', label: t('profile.watchHistory'), icon: History },
     { id: 'settings', label: t('common.settings'), icon: Settings }
   ];
 
@@ -86,7 +79,7 @@ const Profile = () => {
           Kids Club Profile
         </h1>
         <p className="text-sm text-theme-coffee/60 dark:text-theme-darkText/50 font-medium">
-          Manage your account preferences, playback settings, and history.
+          Manage your account preferences and playback settings.
         </p>
       </div>
 
@@ -189,86 +182,6 @@ const Profile = () => {
                   </div>
                 </div>
               </form>
-            </div>
-          )}
-
-          {/* TAB 2: WATCH HISTORY */}
-          {activeTab === 'history' && (
-            <div className="flex flex-col gap-4 flex-grow">
-              <div className="flex justify-between items-center border-b border-theme-coffee/10 dark:border-theme-darkBorder pb-3">
-                <h3 className="text-base font-bold text-theme-coffee dark:text-theme-darkText">
-                  Chronological Watch Logs
-                </h3>
-                {watchHistory.length > 0 && (
-                  <button
-                    onClick={clearHistory}
-                    className="flex items-center gap-1.5 px-3 py-1.5 bg-red-550/10 hover:bg-red-550/20 text-red-650 dark:text-red-500 rounded-lg text-xs font-bold transition-colors cursor-pointer"
-                  >
-                    <Trash2 size={13} />
-                    <span>Clear All</span>
-                  </button>
-                )}
-              </div>
-
-              {watchHistory.length > 0 ? (
-                <div className="flex flex-col gap-3 overflow-y-auto max-h-[50vh] pr-2">
-                  {watchHistory.map((item, idx) => {
-                    const percentage = item.duration > 0 ? Math.round((item.progress / item.duration) * 100) : 0;
-                    return (
-                      <div
-                        key={idx}
-                        onClick={() => navigate(item.episodeNumber ? `/watch/${item.showId}/${item.episodeId}` : `/watch/${item.showId}`)}
-                        className="flex gap-4 p-3 rounded-xl hover:bg-theme-coffee/5 dark:hover:bg-theme-darkBg border border-theme-coffee/5 dark:border-theme-darkBorder transition-all duration-200 cursor-pointer group shrink-0"
-                      >
-                        {/* Thumbnail */}
-                        <div className="relative w-28 aspect-[16/10] rounded-lg overflow-hidden bg-theme-coffee/5 flex-shrink-0">
-                          <img src={item.showThumbnail} alt={item.showTitle} className="w-full h-full object-cover" />
-                          <div className="absolute inset-0 bg-black/10 group-hover:bg-black/25 transition-colors flex items-center justify-center">
-                            <ArrowRight size={14} className="text-theme-cream opacity-0 group-hover:opacity-100 transition-opacity" />
-                          </div>
-                        </div>
-
-                        {/* Text fields */}
-                        <div className="flex-grow flex flex-col justify-center min-w-0">
-                          <h4 className="font-extrabold text-sm text-theme-coffee dark:text-theme-darkText truncate group-hover:text-theme-accent-text transition-colors">
-                            {item.showTitle}
-                          </h4>
-                          {item.episodeNumber ? (
-                            <p className="text-[11px] text-theme-accent-text font-bold uppercase tracking-wider">
-                              {t('common.episodes')} {item.episodeNumber}
-                            </p>
-                          ) : (
-                            <p className="text-[11px] text-theme-accent-text font-bold uppercase tracking-wider">
-                              Movie
-                            </p>
-                          )}
-                          <p className="text-xs text-theme-coffee/50 dark:text-theme-darkText/40 truncate font-semibold">
-                            {item.episodeNumber ? item.episodeTitle : 'Full Movie'}
-                          </p>
-                          
-                          {/* Progress bar inside log */}
-                          <div className="flex items-center gap-2 mt-2 w-32">
-                            <div className="flex-grow h-1 bg-theme-coffee/10 dark:bg-theme-darkBorder rounded-full overflow-hidden">
-                              <div className="h-full bg-theme-accent" style={{ width: `${percentage}%` }} />
-                            </div>
-                            <span className="text-[9px] font-bold text-theme-coffee/40 dark:text-theme-darkText/40">{percentage}%</span>
-                          </div>
-                        </div>
-
-                        {/* Date field */}
-                        <span className="text-[10px] text-theme-coffee/40 dark:text-theme-darkText/30 self-center hidden sm:inline">
-                          {new Date(item.timestamp).toLocaleDateString()}
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
-              ) : (
-                <div className="flex flex-col items-center justify-center flex-grow py-12 text-center">
-                  <History size={36} className="text-theme-coffee/20 dark:text-theme-darkText/20 mb-2" />
-                  <p className="text-sm font-bold text-theme-coffee/70 dark:text-theme-darkText/70">{t('profile.historyEmpty')}</p>
-                </div>
-              )}
             </div>
           )}
 

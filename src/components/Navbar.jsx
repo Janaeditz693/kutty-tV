@@ -130,7 +130,7 @@ const Navbar = () => {
   const profileLinks = [
     { to: '/profile', icon: User, label: t('common.profile') },
     { to: '/profile?tab=settings', icon: Settings, label: t('common.settings') },
-    { to: '/profile?tab=history', icon: History, label: t('profile.watchHistory') },
+    { to: '/search', icon: History, label: t('profile.watchHistory') },
   ];
 
   const menuLinkClass =

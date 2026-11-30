@@ -4,7 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { Search as SearchIcon, X, HelpCircle } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { pastelChip } from '../utils/genre';
-import WatchlistRow from '../components/WatchlistRow';
+import HistoryRow from '../components/HistoryRow';
+import { useAuth } from '../context/AuthContext';
 import { getAllCatalogItems } from '../services/db';
 import CartoonCard from '../components/CartoonCard';
 import Skeleton from '../components/Skeleton';
@@ -136,9 +137,9 @@ const Search = () => {
     setSearchParams({ q: tagQuery });
   };
 
-  const { favorites } = useApp();
-  const { i18n } = useTranslation();
-  const isTamil = (i18n.language || 'en').startsWith('ta');
+  const { watchHistory, clearHistory } = useApp();
+  const { currentUser } = useAuth();
+  const [showAllHistory, setShowAllHistory] = useState(false);
   const allGenres = [...new Set(items.flatMap((i) => i.genres || []))].slice(0, 8);
   const newest = [...items].sort((a, b) => (parseInt(b.year) || 0) - (parseInt(a.year) || 0)).slice(0, 10);
 
@@ -223,18 +224,31 @@ const Search = () => {
             </div>
           </section>
 
-          {/* Watchlist */}
+          {/* Watch history */}
           <section>
             <div className="flex items-baseline justify-between mb-3">
-              <h2 className="text-lg font-extrabold text-theme-coffee dark:text-theme-darkText">My Watchlist</h2>
-              <Link to="/favorites" className="text-xs font-semibold text-theme-accent-text">See all</Link>
+              <h2 className="text-lg font-extrabold text-theme-coffee dark:text-theme-darkText">Watch History</h2>
+              <div className="flex items-center gap-4">
+                {watchHistory.length > 0 && (
+                  <button onClick={clearHistory} className="text-xs font-semibold text-theme-coffee/50 dark:text-white/50 cursor-pointer">Clear</button>
+                )}
+                {watchHistory.length > 3 && (
+                  <button onClick={() => setShowAllHistory((v) => !v)} className="text-xs font-semibold text-theme-accent-text cursor-pointer">
+                    {showAllHistory ? 'Show less' : 'See all'}
+                  </button>
+                )}
+              </div>
             </div>
-            {favorites.length > 0 ? (
+            {watchHistory.length > 0 ? (
               <div className="flex flex-col gap-2.5">
-                {favorites.slice(0, 3).map((f) => <WatchlistRow key={f.id} item={f} isTamil={isTamil} />)}
+                {(showAllHistory ? watchHistory : watchHistory.slice(0, 3)).map((h, i) => (
+                  <HistoryRow key={`${h.showId}-${h.episodeId || 'm'}-${i}`} item={h} />
+                ))}
               </div>
             ) : (
-              <p className="text-sm text-theme-coffee/55 dark:text-theme-darkText/50">Titles you save will show up here.</p>
+              <p className="text-sm text-theme-coffee/55 dark:text-theme-darkText/50">
+                {currentUser ? 'Things you watch will show up here.' : <>Log in to keep a history of what you watch. <Link to="/login" className="font-bold text-theme-accent-text">Login</Link></>}
+              </p>
             )}
           </section>
         </>
